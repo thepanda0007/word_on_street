@@ -5,6 +5,7 @@ import ArticlesPage from "./pages/ArticlesPage";
 import { Route, Routes } from "react-router-dom";
 import ArticleDetailPage from "./pages/ArticleDetailPage";
 import BookmarksPage from "./pages/BookmarksPage";
+import MarketSummary from "./pages/MarketSummary";
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -17,6 +18,7 @@ export default function App() {
 
           <Routes>
             <Route path="/" element={<ArticlesPage />} />
+            <Route path="/summary" element={<MarketSummary />} />
             <Route path="/article/:id" element={<ArticleDetailPage />} />
             <Route path="/bookmarks" element={<BookmarksPage />} />
           </Routes>

@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 export default function Header({ setSidebarOpen }) {
   return (
     <header
@@ -16,9 +17,34 @@ export default function Header({ setSidebarOpen }) {
           <span className="block w-6 h-0.5 bg-[#2f3b52]"></span>
         </div>
       </button>
-      <h1 className="text-xl font-bold text-[black] rounded-md p-2 pl-4 pr-4">
-        Articles
-      </h1>
+      <div className="flex items-center gap-6">
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `font-medium transition ${
+              isActive
+                ? "text-xl text-[#2e2a4f]"
+                : "text-gray-500 hover:text-[#2e2a4f]"
+            }`
+          }
+        >
+          Articles
+        </NavLink>
+
+        <NavLink
+          to="/summary"
+          className={({ isActive }) =>
+            `font-medium transition ${
+              isActive
+                ? "text-xl text-[#2e2a4f]"
+                : "text-gray-500 hover:text-[#2e2a4f]"
+            }`
+          }
+        >
+          Market Summary
+        </NavLink>
+      </div>
       <div className="w-6" />
     </header>
   );
