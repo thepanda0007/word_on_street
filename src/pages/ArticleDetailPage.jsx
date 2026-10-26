@@ -79,7 +79,7 @@ export default function ArticleDetailPage() {
   return (
     <article className="max-w-3xl mx-auto p-6">
       <button
-        className="mb-6 text-sm text-blue-600 hover:underline flex items-center gap-1 cursor-pointer"
+        className="mb-6 text-sm text-blue-800 hover:underline flex items-center gap-1 cursor-pointer"
         onClick={() => navigate(-1)}
       >
         ← Back to Articles
@@ -87,12 +87,12 @@ export default function ArticleDetailPage() {
 
       <h1 className="text-3xl font-bold text-[#2e2a4f]">{article.title}</h1>
 
-      <p className="text-gray-500 mt-2">By {article.author}</p>
+      <p className="text-gray-900 mt-2">By {article.author}</p>
 
       <button
         onClick={toggleBookmark}
         disabled={bookmarkLoading}
-        className={`mt-4 px-4 py-2 rounded-md text-sm font-medium
+        className={`mt-4 px-4 py-2 rounded-none border-2 border-black text-sm font-medium
           ${isBookmarked ? "bg-[#e43c7e] text-white" : "bg-[#2e2a4f] text-white"}
           hover:opacity-90 disabled:opacity-50 cursor-pointer
         `}
@@ -100,7 +100,7 @@ export default function ArticleDetailPage() {
         {isBookmarked ? "★ Bookmarked" : "☆ Bookmark"}
       </button>
 
-      <div className="mt-6 text-base leading-relaxed text-gray-700 whitespace-pre-line">
+      <div className="mt-6 text-base leading-relaxed text-black whitespace-pre-line">
         {article.content}
       </div>
     </article>

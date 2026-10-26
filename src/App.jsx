@@ -13,7 +13,7 @@ export default function App() {
     <div className="min-h-screen bg-[#141a28] flex lg:justify-center">
       <div className="flex h-screen w-full lg:max-w-6xl lg:ring-1 lg:ring-[#cfc8ef]">
         <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-        <main className="flex-1 bg-[#F4E2CF] overflow-y-auto">
+        <main className="flex-1 bg-[#50FFAF] overflow-y-auto">
           <Header setSidebarOpen={setSidebarOpen} />
 
           <Routes>

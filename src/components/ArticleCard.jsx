@@ -5,9 +5,8 @@ export default function ArticleCard({ article }) {
   return (
     <div
       onClick={() => navigate(`/article/${article.id}`)}
-      className="bg-white p-6 rounded-lg border border-[#e8c5d0]
-       shadow shadow-[#cfc8ef]/50
-       cursor-pointer hover:shadow-xl transition"
+      className="bg-white p-6 rounded-none border-2 border-black
+       cursor-pointer hover:shadow-[4px_4px_0px_0px_#000] transition"
     >
       <h2 className="text-xl font-bold text-[#2e2a4f]">{article.title}</h2>
       <p className="text-gray=600 mt-2">{article.description}</p>

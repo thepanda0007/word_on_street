@@ -5,6 +5,7 @@ import { db } from "../Firebase";
 export default function MarketSummaryPage() {
   const [summaries, setSummaries] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showMore, setShowMore] = useState({});
 
   useEffect(() => {
     async function fetchSummaries() {
@@ -12,7 +13,7 @@ export default function MarketSummaryPage() {
         const q = query(
           collection(db, "market_summaries"),
           orderBy("created_at", "desc"),
-          limit(3),
+          limit(5),
         );
 
         const querySnapshot = await getDocs(q);
@@ -52,12 +53,26 @@ export default function MarketSummaryPage() {
   return (
     <div className="p-6 space-y-4">
       {summaries.map((summary) => (
-        <div key={summary.id} className="bg-white rounded-xl p-6 shadow-sm">
+        <div
+          key={summary.id}
+          className="bg-white rounded-none border-2 border-black p-6 hover:shadow-[4px_4px_0px_0px_#000]"
+        >
           <h2 className="text-xl font-bold text-[#2e2a4f]">{summary.date}</h2>
 
           <p className="mt-4 text-gray-700 whitespace-pre-line leading-relaxed">
-            {summary.summary}
+            {showMore[summary.id]
+              ? summary.summary
+              : summary.summary.slice(0, 250) + "..."}
           </p>
+
+          <button
+            onClick={() =>
+              setShowMore({ ...showMore, [summary.id]: !showMore[summary.id] })
+            }
+            className="mt-2 text-blue-600 hover:cursor-pointer"
+          >
+            {showMore[summary.id] ? "Show less" : "Show More"}
+          </button>
         </div>
       ))}
     </div>
